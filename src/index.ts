@@ -14,7 +14,7 @@ export const APP_METADATA = {
   tagline: 'Reactive Financial Modeling & High-Volume Spreadsheet',
   category: 'DOCUMENT',
   version: '1.0.0',
-  status: 'production',
+  status: 'preview',
   inspiredBy: 'Microsoft Excel / Luckysheet',
   supportedExtensions: [".xlsx",".csv",".tsv"],
   privacyInvariant: '100% In-Device RAM Privacy (Zero-Cloud Upload)'
@@ -28,17 +28,21 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
   const shell = new StudioShell({
     appId: 'mesheet',
     appName: 'meSheet',
-    appTag: 'Excel Pro',
+    appTag: 'Preview',
+    showUpdateBtn: false,
+    autoSteamStartup: false,
     version: '1.0.0',
     documentTitle: 'meSheet Studio — Reactive Financial Modeling & High-Volume Spreadsheet',
     theme: 'navy-black',
     menu: [
     {
         "id": "file",
+        "disabled": true,
         "label": "File",
         "items": [
             {
                 "id": "export-xlsx",
+                "disabled": true,
                 "label": "Export XLSX"
             }
         ]
@@ -50,26 +54,32 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "tools": [
             {
                 "id": "sum",
+                "disabled": true,
                 "label": "∑ AutoSum"
             },
             {
                 "id": "bold",
+                "disabled": true,
                 "label": "Bold"
             },
             {
                 "id": "chart",
+                "disabled": true,
                 "label": "Insert Chart"
             },
             {
                 "id": "filter",
+                "disabled": true,
                 "label": "Filter"
             },
             {
                 "id": "bahttext",
+                "disabled": true,
                 "label": "฿ BAHTTEXT"
             },
             {
                 "id": "thai-num",
+                "disabled": true,
                 "label": "๑๒๓ เลขไทย"
             }
         ]
@@ -84,7 +94,7 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         content: "<div style=\"padding: 10px; font-size: 11px; color: #f1f5f9;\">Sheet 1: Q4_Financial_Model</div>"
       },
       center: {
-        content: "<div style=\"display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #080a0f; color: #10b981;\">Virtualized 100,000-Row Calculation Grid</div>"
+        content: "<div style=\"display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #080a0f; color: #10b981;\">Preview • Spreadsheet layout sample</div>"
       },
       right: {
         title: 'Cell Formula Inspector',
@@ -102,16 +112,6 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "content": "meSheet Ready · 0 errors"
     }
 ]
-    },
-    update: {
-      currentVersion: '1.0.0',
-      latestVersion: '1.0.0',
-      releaseDate: '2026-11-23',
-      changelog: [
-        'Initialized with centralized @mecraft/studio-shell standard',
-        '3-Pane professional desktop cockpit layout',
-        '100% In-Device RAM Privacy verification'
-      ]
     }
   });
 
