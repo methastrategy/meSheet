@@ -1,7 +1,7 @@
 /**
  * @file meSheet (mesheet)
  * meSheet Studio — Reactive Financial Modeling & High-Volume Spreadsheet
- * Part of meApp Creative & Document Suite
+ * Part of meApps Creative & Document Suite
  */
 
 import { StudioShell } from '@mecraft/studio-shell';
